@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WPA3 Compliant WiFi QR Code Generator</title>
+        <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    </head>
+    <body>
+        <main class="container col-md-8 mx-auto mt-5 mb-4">
+            <h1 class="mb-4 text-center display-6">
+                WPA3 Compliant WiFi QR Code Generator
+            </h1>
+            <p class="text-center">
+                This tool generates QR codes compliant with the
+                <a
+                    href="https://www.wi-fi.org/system/files/WPA3%20Specification%20v3.5.pdf#%5B%7B%22num%22%3A108%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C33%2C734%2C0%5D"
+                    >URI format found in the WPA3 specification</a
+                >.
+            </p>
+            <noscript>
+                <div class="alert alert-danger" role="alert">
+                    This is a fully client side tool, JavaScript is required to
+                    use this.
+                </div>
+            </noscript>
+            <form id="wifi-form">
+                <fieldset class="mb-3">
+                    <legend>Network Type</legend>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="type"
+                            id="wpa"
+                            value="WPA"
+                            checked
+                        />
+                        <label class="form-check-label" for="wpa">
+                            WPA/WPA2/WPA3
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="type"
+                            id="open"
+                            value=""
+                        />
+                        <label class="form-check-label" for="open">
+                            Open
+                        </label>
+                    </div>
+                    <span class="text-muted"
+                        >The following options are not supported by the Wi-Fi
+                        Alliance/WPA3 Specification</span
+                    >
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="type"
+                            id="wep"
+                            value="WEP"
+                        />
+                        <label class="form-check-label text-muted" for="wep">
+                            WEP
+                            <small
+                                >(Documented by
+                                <a
+                                    href="https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11"
+                                    >ZXing's original specification</a
+                                >)</small
+                            >
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="type"
+                            id="sae"
+                            value="SAE"
+                        />
+                        <label class="form-check-label text-muted" for="sae">
+                            SAE
+                            <small
+                                >(Only supported by Android, use WPA3
+                                instead!)</small
+                            >
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset class="mb-3">
+                    <legend>WPA3 Network Type</legend>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input wpa-only"
+                            type="checkbox"
+                            name="trdisable"
+                            id="trdisable0"
+                            value="1"
+                        />
+                        <label class="form-check-label" for="trdisable0">
+                            WPA3-Personal
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input wpa-only"
+                            type="checkbox"
+                            name="trdisable"
+                            id="trdisable1"
+                            value="2"
+                        />
+                        <label class="form-check-label" for="trdisable1">
+                            SAE-PK
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input wpa-only"
+                            type="checkbox"
+                            name="trdisable"
+                            id="trdisable2"
+                            value="4"
+                        />
+                        <label class="form-check-label" for="trdisable2">
+                            WPA3-Enterprise
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input
+                            class="form-check-input open-only"
+                            type="checkbox"
+                            name="trdisable"
+                            id="trdisable3"
+                            value="8"
+                        />
+                        <label class="form-check-label" for="trdisable3">
+                            Wi-Fi Enhanced Open
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Authentication</legend>
+                    <div class="mb-3 row">
+                        <div class="col-sm-8">
+                            <label for="ssid" class="form-label">SSID</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="ssid"
+                                required
+                            />
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="hidden" class="form-label"
+                                >Hidden SSID</label
+                            >
+                            <select class="form-select" id="hidden">
+                                <option value="false" selected>No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label"
+                            >Password</label
+                        >
+                        <input
+                            type="text"
+                            class="form-control pw-only"
+                            id="password"
+                        />
+                    </div>
+                    <div class="mb-3">
+                        <label for="saeid" class="form-label"
+                            >SAE Password Identifier
+                            <small
+                                >(Optional and only for networks supporting
+                                SAE)</small
+                            ></label
+                        >
+                        <input
+                            type="text"
+                            class="form-control wpa-only"
+                            id="saeid"
+                        />
+                    </div>
+                    <div class="mb-3">
+                        <label for="saepk" class="form-label"
+                            >SAE-PK Public Key
+                            <small
+                                >(Only for networks supporting SAE-PK)</small
+                            ></label
+                        >
+                        <p class="small">
+                            DER of ASN.1 SubjectPublicKeyInfo in compressed form
+                            and encoded in base64
+                        </p>
+                        <input
+                            type="text"
+                            class="form-control wpa-only"
+                            id="saepk"
+                        />
+                    </div>
+                </fieldset>
+            </form>
+            <div class="mt-4 d-none" id="qr-code-container">
+                <h2>Your QR Code</h2>
+                <div class="card">
+                    <div
+                        id="error-message"
+                        class="card-header text-danger text-center d-none"
+                    >
+                        This QR code is not compliant with the WPA3
+                        specification.
+                    </div>
+                    <div class="card-body mx-auto bg-white rounded">
+                        <div id="qrcode"></div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group mt-1">
+                            <input
+                                id="wifi-string"
+                                type="text"
+                                class="form-control text-center"
+                                title="QR Code Text"
+                                readonly
+                            />
+                            <button
+                                id="copy-btn"
+                                class="btn btn-primary"
+                                type="button"
+                            >
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="d-flex justify-content-center my-3">
+            <a
+                class="badge rounded-pill text-bg-primary"
+                href="https://stevetech.au"
+            >
+                &copy; Stephen Horvath
+            </a>
+        </footer>
+        <script src="assets/qrcode.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
